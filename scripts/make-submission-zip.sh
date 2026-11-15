@@ -5,6 +5,13 @@ cd "$(dirname "$0")/.."
 NAME="$(basename "$PWD")"
 OUT="$(cd .. && pwd)/${NAME}-submission.zip"
 rm -f "$OUT"
+# DEMO_ACCESS.txt holds the demo login for the evaluator. It is git-ignored (never pushed) but
+# is bundled in the ZIP. Warn loudly if it is missing or still has placeholders; never print it.
+if [ ! -f DEMO_ACCESS.txt ]; then
+  echo "WARNING: DEMO_ACCESS.txt is missing: the ZIP will have NO demo credentials." >&2
+elif grep -q '\[PASTE DEMO' DEMO_ACCESS.txt; then
+  echo "WARNING: DEMO_ACCESS.txt still has [PASTE DEMO ...] placeholders: fill in the email and password before submitting." >&2
+fi
 cd ..
 zip -r "$OUT" "$NAME" \
   -x "$NAME/node_modules/*" "$NAME/dist/*" "$NAME/.env" "$NAME/.env.*" "$NAME/.git/*" "$NAME/*.zip" \

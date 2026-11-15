@@ -43,3 +43,6 @@ harness.html
 src/__harness.tsx
 *.tmp
 .claude
+
+# demo credentials for the submission ZIP only (never commit)
+DEMO_ACCESS.txt
